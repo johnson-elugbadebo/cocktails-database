@@ -21,8 +21,6 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
 
-    // additions
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
     }

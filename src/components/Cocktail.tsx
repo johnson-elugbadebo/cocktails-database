@@ -1,6 +1,14 @@
 import { Link } from 'react-router-dom';
 
-const Cocktail = ({ image, name, id, info, glass }) => {
+interface CocktailProps {
+  image: string;
+  name: string;
+  id: string;
+  info: string;
+  glass: string;
+}
+
+const Cocktail = ({ image, name, id, info, glass }: CocktailProps) => {
   return (
     <article className='cocktail'>
       <div className='img-container'>

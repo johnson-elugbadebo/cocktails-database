@@ -33,7 +33,11 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
-dist
+!/.yarn/releases
+!/.yarn/plugins
+.yarn/cache
+.yarn/install-state.gz
+# dist
 dist-ssr
 *.local
 

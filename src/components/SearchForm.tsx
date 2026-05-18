@@ -1,4 +1,4 @@
-import React from 'react';
+import { type FormEvent, useEffect, useRef } from 'react';
 import { useGlobalContext } from '../context';
 
 const SearchForm = () => {
@@ -6,10 +6,9 @@ const SearchForm = () => {
 
   // Creating search form with uncontrolled inputs
   // const searchValue = React.useRef('');
-  const searchValue = React.useRef<HTMLInputElement>(null);
+  const searchValue = useRef<HTMLInputElement>(null);
 
-  // Set focus on input when component renders
-  React.useEffect(() => {
+  useEffect(() => {
     searchValue.current?.focus();
   }, []);
 
@@ -18,7 +17,7 @@ const SearchForm = () => {
   };
 
   // Prevents the component from re-rendering when you press enter
-  const handleSubmit = e => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
   };
 

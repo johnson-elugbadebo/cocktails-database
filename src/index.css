@@ -295,7 +295,7 @@ Form
 }
 .form-control input {
   width: 100%;
-  border: 1px solid var(--darkGrey) !;
+  border: 1px solid var(--darkGrey);
   border-color: transparent;
   /* box-shadow: 0 0 0 3px rgba(71, 106, 46, 0.2); */
   background: var(--darkGrey);

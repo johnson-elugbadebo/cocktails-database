@@ -1,17 +1,32 @@
-import React from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Loading from '../components/Loading';
+
 const url = 'https://www.thecocktaildb.com/api/json/v1/1/lookup.php?i=';
 
-const SingleCocktail = () => {
-  const { id } = useParams();
+interface CocktailDetails {
+  name: string;
+  image: string;
+  info: string;
+  category: string;
+  glass: string;
+  instructions: string;
+  ingredients: string[];
+ }
 
-  const [loading, setLoading] = React.useState(false);
-  const [cocktail, setCocktail] = React.useState(null);
+const SingleCocktail = () => {
+  const { id } = useParams<{ id: string }>();
+
+  const [loading, setLoading] = useState(false);
+  const [cocktail, setCocktail] = useState<CocktailDetails | null>(null);
 
   // Set useEffect so every time the component renders, we fetch the details about the specific coctail
 
-  React.useEffect(() => {
+  useEffect(() => {
+    if (!id) {
+      setCocktail(null);
+      return;
+    }
     setLoading(true);
     async function getCocktail() {
       try {
@@ -32,7 +47,7 @@ const SingleCocktail = () => {
             // strIngredient4,
             // strIngredient5,
           } = data.drinks[0];
-          const ingredients = [];
+          const ingredients: string[] = [];
           for (let i = 1; i <= 15; i++) {
             const ingredient = data.drinks[0][`strIngredient${i}`];
             if (ingredient) ingredients.push(ingredient);
